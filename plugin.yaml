@@ -1,0 +1,22 @@
+name: mcp
+version: 0.1.0
+usage: Helm MCP Server integration
+description: |
+  A Helm plugin that provides MCP (Model Context Protocol) server functionality
+  for interacting with Helm repositories, charts, and releases.
+platformCommand:
+  - os: linux
+    arch: amd64
+    command: ${HELM_PLUGIN_DIR}/bin/helm-mcp
+  - os: linux
+    arch: arm64
+    command: ${HELM_PLUGIN_DIR}/bin/helm-mcp
+  - os: darwin
+    arch: amd64
+    command: ${HELM_PLUGIN_DIR}/bin/helm-mcp
+  - os: darwin
+    arch: arm64
+    command: ${HELM_PLUGIN_DIR}/bin/helm-mcp
+  - os: windows
+    arch: amd64
+    command: ${HELM_PLUGIN_DIR}/bin/helm-mcp.exe
