@@ -7,7 +7,7 @@ A Helm plugin that provides MCP (Model Context Protocol) server functionality fo
 Install the plugin from this repository:
 
 ```bash
-helm plugin install https://github.com/yourusername/helm-mcp
+helm plugin install https://github.com/TerryHowe/helm-mcp
 ```
 
 Or install locally:
@@ -18,22 +18,41 @@ helm plugin install /path/to/helm-mcp
 
 ## Usage
 
-Start the MCP server:
-
-```bash
-helm mcp server
-```
-
 Show plugin version:
 
 ```bash
 helm mcp version
 ```
 
+Start the MCP server:
+
+```bash
+helm mcp mcp start
+```
+
+Configure Claude Desktop:
+
+```bash
+helm mcp mcp claude
+```
+
+Configure VSCode:
+
+```bash
+helm mcp mcp vscode
+```
+
+Export available tools as JSON:
+
+```bash
+helm mcp mcp tools
+```
+
 Show help:
 
 ```bash
-helm mcp help
+helm mcp --help
+helm mcp mcp --help
 ```
 
 ## Development
