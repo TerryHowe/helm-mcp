@@ -27,8 +27,8 @@ func main() {
 
 	rootCmd.AddCommand(versionCmd)
 
-	// Add MCP server command with helm command filters
-	rootCmd.AddCommand(ophis.Command(&ophis.Config{
+	// Add MCP server commands with helm command filters at top level
+	config := &ophis.Config{
 		Selectors: []ophis.Selector{
 			{
 				CmdSelector: ophis.AllowCmd(
@@ -44,7 +44,13 @@ func main() {
 				),
 			},
 		},
-	}))
+	}
+
+	// Get the mcp command and extract its subcommands to add at top level
+	mcpCmd := ophis.Command(config)
+	for _, subCmd := range mcpCmd.Commands() {
+		rootCmd.AddCommand(subCmd)
+	}
 
 	if err := rootCmd.Execute(); err != nil {
 		fmt.Fprintln(os.Stderr, err)

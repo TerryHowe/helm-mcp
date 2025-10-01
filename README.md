@@ -27,32 +27,31 @@ helm mcp version
 Start the MCP server:
 
 ```bash
-helm mcp mcp start
+helm mcp start
 ```
 
 Configure Claude Desktop:
 
 ```bash
-helm mcp mcp claude
+helm mcp claude
 ```
 
 Configure VSCode:
 
 ```bash
-helm mcp mcp vscode
+helm mcp vscode
 ```
 
 Export available tools as JSON:
 
 ```bash
-helm mcp mcp tools
+helm mcp tools
 ```
 
 Show help:
 
 ```bash
 helm mcp --help
-helm mcp mcp --help
 ```
 
 ## Development
